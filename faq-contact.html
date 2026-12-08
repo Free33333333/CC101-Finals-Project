@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ & Contact | YUGI's</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div data-include="header"></div>
+  <main>
+    <section class="section">
+      <div class="container stack">
+        <h1>FAQ & Contact</h1>
+        <h2>Frequently asked questions</h2>
+        <label class="field">Search questions<input class="search" id="faqSearch" type="search" /></label>
+        <div class="filters" id="faqFilters"></div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="container">
+        <div class="item">
+          <h2>Still have questions?</h2>
+          <p>Send us a message and we will reply as soon as we can.</p>
+          <a href="#contact" class="btn">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container stack">
+        <h2>Contact</h2>
+        <div class="split">
+          <div class="stack" id="contactInfo"></div>
+          <form class="stack" id="contactForm">
+            <label class="field">Name<input name="name" autocomplete="name" required /></label>
+            <label class="field">Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label class="field">Message<textarea name="message" rows="4" required></textarea></label>
+            <button class="btn" type="submit" style="justify-self:start">Send message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div data-include="map"></div>
+  </main>
+  <div data-include="footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>
