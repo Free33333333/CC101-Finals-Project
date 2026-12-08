@@ -38,8 +38,18 @@
             font-size: 0.9rem;
             font-weight: 600;
             letter-spacing: 0.03em;
+            overflow: hidden;
         }
     /* ---------- Flavor Photo Placeholders End ---------- */
+
+    /* ---------- Flavor Card Images Start ---------- */
+        .flavor-photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    /* ---------- Flavor Card Images End ---------- */
 
     /* ---------- Flavor Card Grid Start ---------- */
         .section .grid {

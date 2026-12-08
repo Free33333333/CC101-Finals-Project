@@ -282,17 +282,22 @@
             const selectedSize = cakeSize.value;
             const price = cakePrices[selectedSize];
 
-            if (!price) {
+            if (price === undefined) {
                 estimatedPrice.textContent =
-                    "Select a cake size to see the estimated price.";
+                    "Select a cake size to see the estimated starting price.";
 
                 priceBreakdown.hidden = true;
                 return;
             }
+
             const formattedPrice = `₱${price.toLocaleString("en-PH")}`;
-            estimatedPrice.textContent = `Starting at ${formattedPrice}`;
+
+            estimatedPrice.textContent =
+                `Estimated starting price: ${formattedPrice}`;
+
             baseCakePrice.textContent = formattedPrice;
             totalCakePrice.textContent = formattedPrice;
+
             priceBreakdown.hidden = false;
         }
     /* ---------- Update Estimated Price End ---------- */
