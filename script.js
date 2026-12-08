@@ -3,7 +3,7 @@
    Edit the data at the top: BUSINESS, PRODUCTS, FAQS, CUSTOMER_PROOF.
    ========================================================= */
 
-/* Contact details. Leave a field empty ("") and it will not be shown. */
+/* Contact details */
 const BUSINESS = {
   phone: "",
   email: "",
@@ -18,21 +18,21 @@ const BUSINESS = {
 const CUSTOMER_PROOF = [];
 
 const PRODUCTS = [
-  { id: "blueberry", name: "Blueberry Baked Cheesecake", price: 750, unit: "6-inch whole cake", cat: "Cakes", img: "blueberry.png", featured: true,
+  { id: "blueberry", name: "Blueberry Cheesecake", price: 999, unit: "8-inch whole cake", cat: "Cakes", img: "blueberry.png", featured: true,
     desc: "Baked cheesecake with blueberry topping and whipped cream." },
   { id: "mango", name: "Mango Chiffon Cake", price: 780, unit: "5-inch bento cake", cat: "Cakes", img: "idk2.png", featured: true,
     desc: "Chiffon layers with cream and fresh mango." },
-  { id: "strawberry", name: "Strawberry Macaron Cake", price: 1100, unit: "6-inch whole cake", cat: "Cakes", img: "strawberry.png", featured: true,
+  { id: "strawberry", name: "Vanilla Cream Cake", price: 1100, unit: "6-inch whole cake", cat: "Cakes", img: "strawberry.png", featured: true,
     desc: "Cream cake topped with strawberries, macarons and chocolate." },
-  { id: "choco-coconut", name: "Choco Coconut Cake", price: 950, unit: "6-inch whole cake", cat: "Cakes", img: "choky.png",
+  { id: "choco-coconut", name: "Choco Coco Cake", price: 949, unit: "6-inch whole cake", cat: "Cakes", img: "choky.png",
     desc: "Chocolate cake with a coconut cream layer and ganache top." },
-  { id: "golden-crunch", name: "Golden Crunch Cake", price: 900, unit: "6-inch whole cake", cat: "Cakes", img: "idk.png",
+  { id: "golden-crunch", name: "Golden Crunch Cake", price: 899, unit: "6-inch whole cake", cat: "Cakes", img: "idk.png",
     desc: "Cream cake with a golden crunchy topping." },
-  { id: "bee-cupcakes", name: "Bumblebee Cupcakes", price: 480, unit: "box of 6", cat: "Cupcakes & Bars", img: "cake2.jpeg",
+  { id: "bee-cupcakes", name: "Bumblebee Cupcakes", price: 180, unit: "box of 6", cat: "Cupcakes & Bars", img: "cake2.jpeg",
     desc: "Chocolate cupcakes with piped flowers and sugar bees." },
-  { id: "blondie", name: "Almond Butterscotch Blondie", price: 70, unit: "per piece", cat: "Cupcakes & Bars", img: "butterscotch.png",
+  { id: "blondie", name: "Butterscotch Bar ", price: 25, unit: "per piece", cat: "Cupcakes & Bars", img: "butterscotch.png",
     desc: "Butterscotch bar topped with sliced almonds." },
-  { id: "sakura-cups", name: "Sakura Choco Cups", price: 95, unit: "per cup", cat: "Dessert Cups", img: "sakurakeyk.png",
+  { id: "sakura-cups", name: "Sakura Choco Cups", price: 25, unit: "per cup", cat: "Dessert Cups", img: "sakurakeyk.png",
     desc: "Cookie crumbs, pink cream and chocolate ganache in a cup." }
 ];
 

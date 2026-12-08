@@ -1,0 +1,543 @@
+/* De Francia */
+/* Custom Inquiry - Page Hero Start*/
+    .page-hero {
+        text-align: center;
+        padding: 3rem 0 2rem;
+    }
+    .page-hero p {
+        margin: 0.75rem auto 0;
+        max-width: 650px;
+    }
+/* Custom Inquiry - Page Hero End*/
+
+/* Custom Inquiry - Section Headers*/
+    .section-header {
+        display: grid;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+    }
+    .section-header.centered {
+        justify-items: center;
+        text-align: center;
+    }
+    .section-header p {
+        margin: 0 auto;
+        max-width: 650px;
+    }
+/* Custom Inquiry - Section Headers End*/
+
+
+/* ---------- Flavor Card Start ---------- */
+    /* ---------- Flavor Photo Placeholders Start ---------- */
+        .flavor-photo-placeholder {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdebf0, #f7c6d5);
+            color: #7a5865;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+    /* ---------- Flavor Photo Placeholders End ---------- */
+
+    /* ---------- Flavor Card Grid Start ---------- */
+        .section .grid {
+            display: grid;
+            width: 100%;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+        /* Tablet */
+        @media (max-width: 900px) {
+            .section .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        /* Mobile */
+        @media (max-width: 600px) {
+            .section .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    /* ---------- Flavor Card Grid End ---------- */
+/* ---------- Flavor Card End ---------- */
+
+
+/* ---------- Cake Size Guide Start ---------- */
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+    }
+    .size-guide-table {
+        width: 100%;
+        max-width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+    .size-guide-table th,
+    .size-guide-table td {
+        padding: 14px 18px;
+        text-align: left;
+        border-bottom: 1px solid var(--pink);
+    }
+    .size-guide-table th {
+        color: var(--ink);
+    }
+    .size-guide-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+/* ---------- Cake Size Guide End ---------- */
+
+
+#leadTimeMessage {
+    min-height: 60px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+/* Prevent Event Fields from Stretching */
+.form-grid {
+    align-items: start;
+}
+
+
+/* ---------- Form Start---------- */
+    /* ---------- Progress Indicator Start ---------- */
+        .steps {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+        .steps span {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--blush);
+        }
+        .steps span.active {
+            background: var(--pink);
+        }
+    /* ---------- Progress Indicator End ---------- */
+
+    /* ---------- Form Layout Start ---------- */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .step-title {
+            margin-bottom: 1rem;
+        }
+        #iNext,
+        #iNext2,
+        #iSubmit {
+            margin-left: auto;
+        }
+    /* ---------- Form Layout End ---------- */
+
+    /* ---------- Responsive Design Start ---------- */
+        @media (max-width: 760px) {
+            .page-hero {
+                padding: 2rem 0 1.5rem;
+            }
+            .section-header {
+                margin-bottom: 1.5rem;
+            }
+            .form-actions {
+                flex-wrap: wrap;
+            }
+            .size-guide-table th,
+            .size-guide-table td {
+                padding: 10px;
+            }
+            .flavor-photo-placeholder {
+                min-height: 160px;
+            }
+        }
+    /* ---------- Responsive Design End ---------- */
+
+    /* ---------- Cake Inscription Preview Start ---------- */
+    .inscription-preview {
+        width: 100%;
+        margin-top: 15px;
+        padding: 20px;
+        background: #f5eee3;
+        border: 1px solid #d8c5a5;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .inscription-preview p {
+        margin-bottom: 12px;
+        font-size: 0.85rem;
+        color: #806b4c;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #inscriptionPreview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 220px;
+        max-width: 100%;
+        aspect-ratio: 1 / 1;
+
+        margin: 0 auto;
+        padding: 25px;
+        box-sizing: border-box;
+
+        background: #fffaf2;
+        border: 2px dashed #c5a059;
+        border-radius: 50%;
+
+        color: #806b4c;
+        font-family: cursive;
+        font-size: 1.3rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* Round Cake */
+        #inscriptionPreview.shape-round {
+            border-radius: 50%;
+            aspect-ratio: 1 / 1;
+        }
+
+    /* Square Cake */
+        #inscriptionPreview.shape-square {
+            border-radius: 8px;
+            aspect-ratio: 1 / 1;
+        }
+
+    /* Heart Cake */
+        #inscriptionPreview.shape-heart {
+            border-radius: 0;
+            aspect-ratio: 1 / 1;
+            clip-path: polygon(
+                50% 95%,
+                8% 55%,
+                3% 42%,
+                3% 28%,
+                10% 15%,
+                23% 8%,
+                36% 10%,
+                50% 24%,
+                64% 10%,
+                77% 8%,
+                90% 15%,
+                97% 28%,
+                97% 42%,
+                92% 55%
+            );
+        }
+
+    /* Custom Cake */
+        #inscriptionPreview.shape-custom {
+            border-radius: 12px;
+            aspect-ratio: 4 / 3;
+        }
+    /* ---------- Cake Inscription Preview End ---------- */
+
+    /* ---------- Decoration Preferences Start ---------- */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #C5A059;
+            cursor: pointer;
+        }
+    /* ---------- Decoration Preferences End ---------- */
+
+    /* ---------- Inspiration Photo Upload Start ---------- */
+        #inspirationPhotos {
+            padding: 0.75rem;
+            background: #fff;
+            border: 1px dashed var(--pink);
+            border-radius: var(--radius);
+            cursor: pointer;
+        }
+        #imagePreview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            background: #fff;
+            border: 1px dashed var(--pink);
+            border-radius: var(--radius);
+        }
+        #imagePreview p {
+            align-self: center;
+            color: #7a5865;
+        }
+        #imagePreview img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            border: 2px solid var(--pink);
+    }
+    /* ---------- Inspiration Photo Upload End ---------- */
+
+    /* ---------- Photo Upload Feedback Start ---------- */
+        #photoUploadMessage {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        #photoUploadMessage:empty {
+            display: none;
+        }
+        #photoUploadMessage.error {
+            padding: 0.75rem 1rem;
+            color: #a32136;
+            background: #fde8ec;
+            border-left: 4px solid #c93650;
+            border-radius: var(--radius);
+        }
+        #photoUploadMessage.success {
+            padding: 0.75rem 1rem;
+            color: #246b45;
+            background: #e8f5ed;
+            border-left: 4px solid #39945f;
+            border-radius: var(--radius);
+        }
+    /* ---------- Photo Upload Feedback End ---------- */
+
+    /* ---------- Photo Count Start ---------- */
+        #photoCount {
+            margin-top: 0.5rem;
+            color: #7a5865;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: right;
+        }
+    /* ---------- Photo Count End ---------- */
+
+    /* ---------- Inquiry Review Page ---------- */
+        #inquiryReview {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .review-section {
+            padding: 1.25rem;
+            background: #fff;
+            border: 1px solid #ead5dc;
+            border-radius: var(--radius);
+        }
+        .review-section h4 {
+            color: var(--ink);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #ead5dc;
+        }
+        .review-section p {
+            color: #7a5865;
+            margin: 0.5rem 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+        .review-section strong {
+            color: var(--ink);
+        }
+
+        /* Review Section Heading */
+            .review-heading {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+            }
+            .review-heading h4 {
+                margin-bottom: 0;
+                border-bottom: none;
+            }
+
+        /* Review Edit Button */
+            .review-edit {
+                padding: 0.4rem 0.9rem;
+                color: var(--pink);
+                background: transparent;
+                border: 1px solid var(--pink);
+                border-radius: var(--radius);
+                cursor: pointer;
+                transition: 0.2s ease;
+            }
+            .review-edit:hover {
+                color: #fff;
+                background: var(--pink);
+            }
+            /* Review Image */
+            .review-image-container {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;  
+                margin-top: 12px;
+            }
+            .review-image {
+                width: 120px;
+                height: 120px;
+                object-fit: cover;
+                border-radius: var(--radius);
+}
+    /* ---------- Inquiry Review Page End---------- */
+
+
+    /* ---------- Inquiry Review Page Print Start ---------- */
+        @media print {
+            body * {
+                visibility: hidden !important;
+            }
+            #inquiryReview, #inquiryReview * {
+                visibility: visible !important;
+            }
+            #inquiryReview {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+                box-sizing: border-box;
+                background: white !important;
+            }
+            .review-edit {
+                display: none !important;
+            }
+            .review-section {
+                break-inside: avoid;
+                background: white !important;
+                box-shadow: none !important;
+            }
+
+            @page {
+                margin: 15mm;
+            }
+            .print-header {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 25px;
+                padding-bottom: 15px;
+                color: #7A5865;
+            }
+            .print-header h2 {
+                font-size: 28px;
+                margin-bottom: 5px;
+                color: #7A5865;
+            }
+            .print-header h3 {
+                font-size: 20px;
+                margin-bottom: 5px;
+                color: #7A5865;
+            }
+            .print-header p {
+                font-size: 12px;
+                color: #7A5865;
+            }
+            .print-header hr {
+                margin-top: 15px;
+                border: none;
+                border-top: 2px solid #C98FA3;
+            }
+            .review-section {
+                padding: 15px;
+                margin-bottom: 15px;
+                background: #FDEBF0 !important;
+                border: 1px solid #EAD5DC;
+                border-radius: 8px;
+                color: #7A5865;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+            .review-section h4 {
+                color: #7A5865;
+                border-bottom: 1px solid #EAD5DC;
+                padding-bottom: 8px;
+            }
+            .review-section p {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 7px 0;
+                margin: 0;
+                border-bottom: 1px solid #EAD5DC;
+                color: #7A5865;
+                overflow-wrap: anywhere;
+            }
+            .review-section p:last-child {
+                border-bottom: none;
+            }
+            .review-section strong {
+                flex: 0 0 35%;
+                color: #7A5865;
+            }
+            .review-section p span {
+                flex: 1;
+                text-align: right;
+            }
+            #inquiryReview {
+                display: block;
+                margin: 0;
+            }
+            .review-section {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .print-header {
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+            .review-section h4 {
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+        }
+    /* ---------- Inquiry Review Page Print End ---------- */
+
+
+    /* ---------- Submission Message Start---------- */
+        #submissionMessage {
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+        #submissionMessage h3 {
+            color: var(--ink);
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+        #submissionMessage p {
+            color: #7a5865;
+            line-height: 1.7;
+        }
+    /* ---------- Submission Message End ---------- */
+/* ---------- Form End---------- */
+
+
+/* ---------- Layout Corrections Start ----------*/
+    /* Make panels and their contents use the available width Start*/
+        .panel {
+            width: 100%;
+            justify-items: stretch;
+        }
+/* ---------- Layout Corrections End ----------*/
