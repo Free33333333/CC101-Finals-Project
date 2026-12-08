@@ -1,10 +1,6 @@
 /* ---------- HELPERS START ---------- */
     /* ---------- General Helpers Start ---------- */
-        const $ = (selector, parent = document) =>
-            parent.querySelector(selector);
-
-        const $$ = (selector, parent = document) =>
-            [...parent.querySelectorAll(selector)];
+        // $ and $$ are already defined in script.js (loaded first)
     /* ---------- General Helpers End ---------- */
     
 

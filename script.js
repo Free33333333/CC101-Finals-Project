@@ -3,7 +3,7 @@
    Edit the data at the top: BUSINESS, PRODUCTS, FAQS, CUSTOMER_PROOF.
    ========================================================= */
 
-/* Contact details. Leave a field empty ("") and it will not be shown. */
+/* Contact details */
 const BUSINESS = {
   phone: "",
   email: "",
@@ -18,21 +18,21 @@ const BUSINESS = {
 const CUSTOMER_PROOF = [];
 
 const PRODUCTS = [
-  { id: "blueberry", name: "Blueberry Baked Cheesecake", price: 750, unit: "6-inch whole cake", cat: "Cakes", img: "blueberry.png", featured: true,
+  { id: "blueberry", name: "Blueberry Cheesecake", price: 999, unit: "8-inch whole cake", cat: "Cakes", img: "blueberry.png", featured: true,
     desc: "Baked cheesecake with blueberry topping and whipped cream." },
   { id: "mango", name: "Mango Chiffon Cake", price: 780, unit: "5-inch bento cake", cat: "Cakes", img: "idk2.png", featured: true,
     desc: "Chiffon layers with cream and fresh mango." },
-  { id: "strawberry", name: "Strawberry Macaron Cake", price: 1100, unit: "6-inch whole cake", cat: "Cakes", img: "strawberry.png", featured: true,
+  { id: "strawberry", name: "Vanilla Cream Cake", price: 1100, unit: "6-inch whole cake", cat: "Cakes", img: "strawberry.png", featured: true,
     desc: "Cream cake topped with strawberries, macarons and chocolate." },
-  { id: "choco-coconut", name: "Choco Coconut Cake", price: 950, unit: "6-inch whole cake", cat: "Cakes", img: "choky.png",
+  { id: "choco-coconut", name: "Choco Coco Cake", price: 949, unit: "6-inch whole cake", cat: "Cakes", img: "choky.png",
     desc: "Chocolate cake with a coconut cream layer and ganache top." },
-  { id: "golden-crunch", name: "Golden Crunch Cake", price: 900, unit: "6-inch whole cake", cat: "Cakes", img: "idk.png",
+  { id: "golden-crunch", name: "Golden Crunch Cake", price: 899, unit: "6-inch whole cake", cat: "Cakes", img: "idk.png",
     desc: "Cream cake with a golden crunchy topping." },
-  { id: "bee-cupcakes", name: "Bumblebee Cupcakes", price: 480, unit: "box of 6", cat: "Cupcakes & Bars", img: "cake2.jpeg",
+  { id: "bee-cupcakes", name: "Bumblebee Cupcakes", price: 180, unit: "box of 6", cat: "Cupcakes & Bars", img: "cake2.jpeg",
     desc: "Chocolate cupcakes with piped flowers and sugar bees." },
-  { id: "blondie", name: "Almond Butterscotch Blondie", price: 70, unit: "per piece", cat: "Cupcakes & Bars", img: "butterscotch.png",
+  { id: "blondie", name: "Butterscotch Bar ", price: 25, unit: "per piece", cat: "Cupcakes & Bars", img: "butterscotch.png",
     desc: "Butterscotch bar topped with sliced almonds." },
-  { id: "sakura-cups", name: "Sakura Choco Cups", price: 95, unit: "per cup", cat: "Dessert Cups", img: "sakurakeyk.png",
+  { id: "sakura-cups", name: "Sakura Choco Cups", price: 25, unit: "per cup", cat: "Dessert Cups", img: "sakurakeyk.png",
     desc: "Cookie crumbs, pink cream and chocolate ganache in a cup." }
 ];
 
@@ -45,7 +45,7 @@ const FAQS = [
   ["Pickup & Delivery", "How do pickup and delivery work?", "Choose pickup or delivery at checkout, along with a date and time. We confirm the details by message."]
 ];
 
-const NAV = [["index.html", "Home"], ["shop.html", "Menu & Shop"], ["inquiry.html", "Custom Cakes"], ["about.html", "About"], ["faq-contact.html", "FAQ & Contact"]];
+const NAV = [["index.html", "Home"], ["shop.html", "Menu & Shop"], ["custom-inquiry.html", "Custom Cakes"], ["about.html", "About"], ["faq-contact.html", "FAQ & Contact"]];
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -304,45 +304,6 @@ if (grid) {
 
   const wanted = new URLSearchParams(location.search).get("item");
   if (wanted && prod(wanted)) openProduct(wanted);
-}
-
-/* ---------- custom cakes: 3-step inquiry form ---------- */
-const inq = $("#inquiryForm");
-if (inq) {
-  const steps = $$(".form-step");
-  let step = 0;
-  const go = (n) => {
-    step = n;
-    steps.forEach((s, i) => (s.hidden = i !== n));
-    $("#stepLabel").textContent = `Step ${n + 1} of ${steps.length}`;
-    $("#iBack").hidden = n === 0;
-    $("#iNext").hidden = n === steps.length - 1;
-    $("#iSubmit").hidden = n !== steps.length - 1;
-  };
-  const stepFields = (n) => $$("input, select, textarea", steps[n]);
-  inq.elements.eventDate.min = daysFromNow(3);
-
-  $("#iNext").addEventListener("click", () => {
-    if (stepFields(step).every((f) => f.reportValidity())) go(step + 1);
-  });
-  $("#iBack").addEventListener("click", () => go(step - 1));
-  inq.elements.photos.addEventListener("change", (e) => {
-    $("#fileList").textContent = [...e.target.files].map((f) => f.name).join(", ");
-  });
-  inq.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (step < steps.length - 1) return $("#iNext").click();   // Enter key moves to the next step
-    for (let i = 0; i < steps.length; i++) {
-      const bad = stepFields(i).find((f) => !f.checkValidity());
-      if (bad) { go(i); bad.reportValidity(); return; }
-    }
-    inq.hidden = true;
-    $("#stepLabel").hidden = true;
-    $("#iRef").textContent = "YC-" + Math.floor(1000 + Math.random() * 9000);
-    $("#iDone").hidden = false;
-    $("#iDone").scrollIntoView();
-  });
-  go(0);
 }
 
 /* ---------- FAQ: filters + search ---------- */
